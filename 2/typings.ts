@@ -11,13 +11,13 @@ const ONE_TRILLION: number = 1000000000000;       //     1.000.000.000.000 (12)
 const ONE_QUADRILLION: number = 1000000000000000; // 1.000.000.000.000.000 (15)
 const MAX: number = 9007199254740992;             // 9.007.199.254.740.992 (15)
 
-enum LESS_THAN_TWENTY {
+const LESS_THAN_TWENTY: string[] = [
     'zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten',
     'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'
-}
-enum TENTHS_LESS_THAN_HUNDRED {
+]
+const TENTHS_LESS_THAN_HUNDRED: string[] = [
     'zero', 'ten', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'
-}
+]
 
 /**
  * Converts an integer into words.
@@ -44,10 +44,10 @@ function toWords(number: string, asOrdinal: boolean): string  {
     return asOrdinal ? makeOrdinal(words) : words;
 }
 
-function generateWords(number: number, w: string[] = []): string {
+function generateWords(number: number, wordsPrew?: string[]): string {
     let remainder: number = 0;
     let word: string | undefined;
-    let words: string[] = arguments[1];
+    let words: string[] | undefined = wordsPrew;
 
     // We’re done
     if (number === 0) {
