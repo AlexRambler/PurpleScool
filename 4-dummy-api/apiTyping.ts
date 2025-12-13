@@ -69,7 +69,7 @@ interface DummyUser {
     ssn: string;
     userAgent: string;
     crypto: UserCrypto;
-    role: UserRole;
+    role: string;
 }
 
 const makeRequest = async (): Promise<any> => {
@@ -83,7 +83,7 @@ const makeRequest = async (): Promise<any> => {
         else console.log(`Unnown Error: ${JSON.stringify(error)}`);
     }
 }
-
+makeRequest();
 module.exports = {
     makeRequest
 } 
