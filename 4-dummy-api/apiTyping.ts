@@ -69,13 +69,13 @@ interface DummyUser {
     ssn: string;
     userAgent: string;
     crypto: UserCrypto;
-    role: UserRole;
+    role: string;
 }
 
 const makeRequest = async (): Promise<any> => {
     try {
         const result = await axios.get('https://dummyjson.com/users');
-        if(!result.data) throw new Error('No data');
+        if(!result.data) throw new Error('No data in request');
         const dummyUsers: DummyUser[] = result.data;
         console.log(dummyUsers);
     } catch (error) {
@@ -83,7 +83,7 @@ const makeRequest = async (): Promise<any> => {
         else console.log(`Unnown Error: ${JSON.stringify(error)}`);
     }
 }
-
+makeRequest();
 module.exports = {
     makeRequest
 } 
