@@ -75,7 +75,7 @@ interface DummyUser {
 const makeRequest = async (): Promise<any> => {
     try {
         const result = await axios.get('https://dummyjson.com/users');
-        if(!result.data) throw new Error('No data');
+        if(!result.data) throw new Error('No data in request');
         const dummyUsers: DummyUser[] = result.data;
         console.log(dummyUsers);
     } catch (error) {
